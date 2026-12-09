@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as EsRouteImport } from './routes/es'
+import { Route as EnGrimoireTestPostRouteImport } from './routes/en_.grimoire.test-post'
+import { Route as EsGrimoireTestPostRouteImport } from './routes/es_.grimoire.test-post'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGrimoireTestPostRoute = EnGrimoireTestPostRouteImport.update({
+  id: '/en_/grimoire/test-post',
+  path: '/en/grimoire/test-post',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsGrimoireTestPostRoute = EsGrimoireTestPostRouteImport.update({
+  id: '/es_/grimoire/test-post',
+  path: '/es/grimoire/test-post',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/en/grimoire/test-post': typeof EnGrimoireTestPostRoute
+  '/es/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/en/grimoire/test-post': typeof EnGrimoireTestPostRoute
+  '/es/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/en_/grimoire/test-post': typeof EnGrimoireTestPostRoute
+  '/es_/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/en' | '/es' | '/en/grimoire/test-post' | '/es/grimoire/test-post'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/en' | '/es' | '/en/grimoire/test-post' | '/es/grimoire/test-post'
+  id:
+    | '__root__'
+    | '/'
+    | '/en'
+    | '/es'
+    | '/en_/grimoire/test-post'
+    | '/es_/grimoire/test-post'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnRoute: typeof EnRoute
+  EsRoute: typeof EsRoute
+  EnGrimoireTestPostRoute: typeof EnGrimoireTestPostRoute
+  EsGrimoireTestPostRoute: typeof EsGrimoireTestPostRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/grimoire/test-post': {
+      id: '/en_/grimoire/test-post'
+      path: '/en/grimoire/test-post'
+      fullPath: '/en/grimoire/test-post'
+      preLoaderRoute: typeof EnGrimoireTestPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/grimoire/test-post': {
+      id: '/es_/grimoire/test-post'
+      path: '/es/grimoire/test-post'
+      fullPath: '/es/grimoire/test-post'
+      preLoaderRoute: typeof EsGrimoireTestPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnRoute: EnRoute,
+  EsRoute: EsRoute,
+  EnGrimoireTestPostRoute: EnGrimoireTestPostRoute,
+  EsGrimoireTestPostRoute: EsGrimoireTestPostRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

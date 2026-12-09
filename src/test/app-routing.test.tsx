@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each([
+    ["/es", "/es"],
+    ["/en", "/en"],
+    ["/es/grimoire/test-post", "/es_/grimoire/test-post"],
+    ["/en/grimoire/test-post", "/en_/grimoire/test-post"],
+  ])("matches %s to its own page", (path, routeId) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
 });

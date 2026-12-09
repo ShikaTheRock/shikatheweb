@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Static skeleton
+- Embed content files through Vite raw imports and parse Markdown/YAML in the shared content module; this avoids runtime filesystem reads and keeps article text out of components.
+- Explicitly prerender all public paths with automatic discovery disabled; article loaders supply both rendered content and leaf metadata at build time.
+- Use un-nested locale article route files so the home pages never hide article content.
+- Keep native browser styling and fonts for this skeleton; no decorative or animation dependencies are needed.
+- Use a root meta refresh plus client navigation for the default-language redirect so it works from static HTML with JavaScript disabled.
