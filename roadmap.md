@@ -1,4 +1,6 @@
 # Skeleton tasks
+- [x] Implement the reference Home, orbital navigation, global keyboard-accessible menu and bilingual section placeholders.
+- [x] Verify content visibility rules, language navigation, reduced motion and desktop/mobile rendering; 22 tests pass.
 - [x] Add bilingual home pages and root redirect, including without JavaScript.
 - [x] Load the temporary article from Markdown and YAML with article-preserving language links.
 - [x] Configure static prerender for all five paths and per-page metadata.

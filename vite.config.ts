@@ -17,6 +17,9 @@ export default defineConfig({
       { path: "/en" },
       { path: "/es/grimoire/test-post" },
       { path: "/en/grimoire/test-post" },
+      ...["es", "en"].flatMap(language =>
+        ["personal", "grimoire", "notice-board", "cv", "portfolio"].map(section => ({ path: `/${language}/${section}` })),
+      ),
     ],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

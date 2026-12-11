@@ -12,6 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
+import { Route as EnCvRouteImport } from './routes/en_.cv'
+import { Route as EnGrimoireRouteImport } from './routes/en_.grimoire'
+import { Route as EnNoticeBoardRouteImport } from './routes/en_.notice-board'
+import { Route as EnPersonalRouteImport } from './routes/en_.personal'
+import { Route as EnPortfolioRouteImport } from './routes/en_.portfolio'
+import { Route as EsCvRouteImport } from './routes/es_.cv'
+import { Route as EsGrimoireRouteImport } from './routes/es_.grimoire'
+import { Route as EsNoticeBoardRouteImport } from './routes/es_.notice-board'
+import { Route as EsPersonalRouteImport } from './routes/es_.personal'
+import { Route as EsPortfolioRouteImport } from './routes/es_.portfolio'
 import { Route as EnGrimoireTestPostRouteImport } from './routes/en_.grimoire.test-post'
 import { Route as EsGrimoireTestPostRouteImport } from './routes/es_.grimoire.test-post'
 
@@ -30,21 +40,81 @@ const EsRoute = EsRouteImport.update({
   path: '/es',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnGrimoireTestPostRoute = EnGrimoireTestPostRouteImport.update({
-  id: '/en_/grimoire/test-post',
-  path: '/en/grimoire/test-post',
+const EnCvRoute = EnCvRouteImport.update({
+  id: '/en_/cv',
+  path: '/en/cv',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EsGrimoireTestPostRoute = EsGrimoireTestPostRouteImport.update({
-  id: '/es_/grimoire/test-post',
-  path: '/es/grimoire/test-post',
+const EnGrimoireRoute = EnGrimoireRouteImport.update({
+  id: '/en_/grimoire',
+  path: '/en/grimoire',
   getParentRoute: () => rootRouteImport,
+} as any)
+const EnNoticeBoardRoute = EnNoticeBoardRouteImport.update({
+  id: '/en_/notice-board',
+  path: '/en/notice-board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPersonalRoute = EnPersonalRouteImport.update({
+  id: '/en_/personal',
+  path: '/en/personal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPortfolioRoute = EnPortfolioRouteImport.update({
+  id: '/en_/portfolio',
+  path: '/en/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsCvRoute = EsCvRouteImport.update({
+  id: '/es_/cv',
+  path: '/es/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsGrimoireRoute = EsGrimoireRouteImport.update({
+  id: '/es_/grimoire',
+  path: '/es/grimoire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsNoticeBoardRoute = EsNoticeBoardRouteImport.update({
+  id: '/es_/notice-board',
+  path: '/es/notice-board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsPersonalRoute = EsPersonalRouteImport.update({
+  id: '/es_/personal',
+  path: '/es/personal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsPortfolioRoute = EsPortfolioRouteImport.update({
+  id: '/es_/portfolio',
+  path: '/es/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGrimoireTestPostRoute = EnGrimoireTestPostRouteImport.update({
+  id: '/test-post',
+  path: '/test-post',
+  getParentRoute: () => EnGrimoireRoute,
+} as any)
+const EsGrimoireTestPostRoute = EsGrimoireTestPostRouteImport.update({
+  id: '/test-post',
+  path: '/test-post',
+  getParentRoute: () => EsGrimoireRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/en/cv': typeof EnCvRoute
+  '/en/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en/notice-board': typeof EnNoticeBoardRoute
+  '/en/personal': typeof EnPersonalRoute
+  '/en/portfolio': typeof EnPortfolioRoute
+  '/es/cv': typeof EsCvRoute
+  '/es/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es/notice-board': typeof EsNoticeBoardRoute
+  '/es/personal': typeof EsPersonalRoute
+  '/es/portfolio': typeof EsPortfolioRoute
   '/en/grimoire/test-post': typeof EnGrimoireTestPostRoute
   '/es/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
@@ -52,6 +122,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/en/cv': typeof EnCvRoute
+  '/en/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en/notice-board': typeof EnNoticeBoardRoute
+  '/en/personal': typeof EnPersonalRoute
+  '/en/portfolio': typeof EnPortfolioRoute
+  '/es/cv': typeof EsCvRoute
+  '/es/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es/notice-board': typeof EsNoticeBoardRoute
+  '/es/personal': typeof EsPersonalRoute
+  '/es/portfolio': typeof EsPortfolioRoute
   '/en/grimoire/test-post': typeof EnGrimoireTestPostRoute
   '/es/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
@@ -60,20 +140,69 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/en_/cv': typeof EnCvRoute
+  '/en_/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en_/notice-board': typeof EnNoticeBoardRoute
+  '/en_/personal': typeof EnPersonalRoute
+  '/en_/portfolio': typeof EnPortfolioRoute
+  '/es_/cv': typeof EsCvRoute
+  '/es_/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es_/notice-board': typeof EsNoticeBoardRoute
+  '/es_/personal': typeof EsPersonalRoute
+  '/es_/portfolio': typeof EsPortfolioRoute
   '/en_/grimoire/test-post': typeof EnGrimoireTestPostRoute
   '/es_/grimoire/test-post': typeof EsGrimoireTestPostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/en' | '/es' | '/en/grimoire/test-post' | '/es/grimoire/test-post'
+    | '/'
+    | '/en'
+    | '/es'
+    | '/en/cv'
+    | '/en/grimoire'
+    | '/en/notice-board'
+    | '/en/personal'
+    | '/en/portfolio'
+    | '/es/cv'
+    | '/es/grimoire'
+    | '/es/notice-board'
+    | '/es/personal'
+    | '/es/portfolio'
+    | '/en/grimoire/test-post'
+    | '/es/grimoire/test-post'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/en' | '/es' | '/en/grimoire/test-post' | '/es/grimoire/test-post'
+  to:
+    | '/'
+    | '/en'
+    | '/es'
+    | '/en/cv'
+    | '/en/grimoire'
+    | '/en/notice-board'
+    | '/en/personal'
+    | '/en/portfolio'
+    | '/es/cv'
+    | '/es/grimoire'
+    | '/es/notice-board'
+    | '/es/personal'
+    | '/es/portfolio'
+    | '/en/grimoire/test-post'
+    | '/es/grimoire/test-post'
   id:
     | '__root__'
     | '/'
     | '/en'
     | '/es'
+    | '/en_/cv'
+    | '/en_/grimoire'
+    | '/en_/notice-board'
+    | '/en_/personal'
+    | '/en_/portfolio'
+    | '/es_/cv'
+    | '/es_/grimoire'
+    | '/es_/notice-board'
+    | '/es_/personal'
+    | '/es_/portfolio'
     | '/en_/grimoire/test-post'
     | '/es_/grimoire/test-post'
   fileRoutesById: FileRoutesById
@@ -82,8 +211,16 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
-  EnGrimoireTestPostRoute: typeof EnGrimoireTestPostRoute
-  EsGrimoireTestPostRoute: typeof EsGrimoireTestPostRoute
+  EnCvRoute: typeof EnCvRoute
+  EnGrimoireRoute: typeof EnGrimoireRouteWithChildren
+  EnNoticeBoardRoute: typeof EnNoticeBoardRoute
+  EnPersonalRoute: typeof EnPersonalRoute
+  EnPortfolioRoute: typeof EnPortfolioRoute
+  EsCvRoute: typeof EsCvRoute
+  EsGrimoireRoute: typeof EsGrimoireRouteWithChildren
+  EsNoticeBoardRoute: typeof EsNoticeBoardRoute
+  EsPersonalRoute: typeof EsPersonalRoute
+  EsPortfolioRoute: typeof EsPortfolioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,29 +246,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/cv': {
+      id: '/en_/cv'
+      path: '/en/cv'
+      fullPath: '/en/cv'
+      preLoaderRoute: typeof EnCvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/grimoire': {
+      id: '/en_/grimoire'
+      path: '/en/grimoire'
+      fullPath: '/en/grimoire'
+      preLoaderRoute: typeof EnGrimoireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/notice-board': {
+      id: '/en_/notice-board'
+      path: '/en/notice-board'
+      fullPath: '/en/notice-board'
+      preLoaderRoute: typeof EnNoticeBoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/personal': {
+      id: '/en_/personal'
+      path: '/en/personal'
+      fullPath: '/en/personal'
+      preLoaderRoute: typeof EnPersonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/portfolio': {
+      id: '/en_/portfolio'
+      path: '/en/portfolio'
+      fullPath: '/en/portfolio'
+      preLoaderRoute: typeof EnPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/cv': {
+      id: '/es_/cv'
+      path: '/es/cv'
+      fullPath: '/es/cv'
+      preLoaderRoute: typeof EsCvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/grimoire': {
+      id: '/es_/grimoire'
+      path: '/es/grimoire'
+      fullPath: '/es/grimoire'
+      preLoaderRoute: typeof EsGrimoireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/notice-board': {
+      id: '/es_/notice-board'
+      path: '/es/notice-board'
+      fullPath: '/es/notice-board'
+      preLoaderRoute: typeof EsNoticeBoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/personal': {
+      id: '/es_/personal'
+      path: '/es/personal'
+      fullPath: '/es/personal'
+      preLoaderRoute: typeof EsPersonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es_/portfolio': {
+      id: '/es_/portfolio'
+      path: '/es/portfolio'
+      fullPath: '/es/portfolio'
+      preLoaderRoute: typeof EsPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en_/grimoire/test-post': {
       id: '/en_/grimoire/test-post'
-      path: '/en/grimoire/test-post'
+      path: '/test-post'
       fullPath: '/en/grimoire/test-post'
       preLoaderRoute: typeof EnGrimoireTestPostRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EnGrimoireRoute
     }
     '/es_/grimoire/test-post': {
       id: '/es_/grimoire/test-post'
-      path: '/es/grimoire/test-post'
+      path: '/test-post'
       fullPath: '/es/grimoire/test-post'
       preLoaderRoute: typeof EsGrimoireTestPostRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EsGrimoireRoute
     }
   }
 }
+
+interface EnGrimoireRouteChildren {
+  EnGrimoireTestPostRoute: typeof EnGrimoireTestPostRoute
+}
+
+const EnGrimoireRouteChildren: EnGrimoireRouteChildren = {
+  EnGrimoireTestPostRoute: EnGrimoireTestPostRoute,
+}
+
+const EnGrimoireRouteWithChildren = EnGrimoireRoute._addFileChildren(
+  EnGrimoireRouteChildren,
+)
+
+interface EsGrimoireRouteChildren {
+  EsGrimoireTestPostRoute: typeof EsGrimoireTestPostRoute
+}
+
+const EsGrimoireRouteChildren: EsGrimoireRouteChildren = {
+  EsGrimoireTestPostRoute: EsGrimoireTestPostRoute,
+}
+
+const EsGrimoireRouteWithChildren = EsGrimoireRoute._addFileChildren(
+  EsGrimoireRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
-  EnGrimoireTestPostRoute: EnGrimoireTestPostRoute,
-  EsGrimoireTestPostRoute: EsGrimoireTestPostRoute,
+  EnCvRoute: EnCvRoute,
+  EnGrimoireRoute: EnGrimoireRouteWithChildren,
+  EnNoticeBoardRoute: EnNoticeBoardRoute,
+  EnPersonalRoute: EnPersonalRoute,
+  EnPortfolioRoute: EnPortfolioRoute,
+  EsCvRoute: EsCvRoute,
+  EsGrimoireRoute: EsGrimoireRouteWithChildren,
+  EsNoticeBoardRoute: EsNoticeBoardRoute,
+  EsPersonalRoute: EsPersonalRoute,
+  EsPortfolioRoute: EsPortfolioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

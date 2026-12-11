@@ -30,12 +30,13 @@ const metadataSchema = z.object({
   template: z.literal("tech"),
   tags: z.array(z.string()),
   toc: z.boolean(),
+  test: z.boolean().default(false),
 });
 const translationSchema = z.object({ title: z.string(), description: z.string() });
 
-export function getPost(language: Language) {
-  const metadata = metadataSchema.parse(parse(source("/content/posts/test-post/meta.yml")));
-  const markdown = source(`/content/posts/test-post/${language}.md`);
+export function getPost(language: Language, id = "test-post") {
+  const metadata = metadataSchema.parse(parse(source(`/content/posts/${id}/meta.yml`)));
+  const markdown = source(`/content/posts/${id}/${language}.md`);
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(markdown);
   const frontmatter = match?.[1];
   const body = match?.[2];
@@ -47,6 +48,28 @@ export function getPost(language: Language) {
 }
 
 export type Post = ReturnType<typeof getPost>;
+
+const homeSchema = z.object({ intro: z.string(), title: z.string(), description: z.string() });
+export const home = {
+  es: homeSchema.parse(parse(source("/content/home/es.yml"))),
+  en: homeSchema.parse(parse(source("/content/home/en.yml"))),
+};
+export const orbit = z.object({ playing: z.string(), listening: z.string(), building: z.string(), reading: z.string() }).parse(parse(source("/content/orbit.yml")));
+export const project = z.object({ title: z.string(), es: z.object({ description: z.string() }), en: z.object({ description: z.string() }), repo: z.url() }).parse(parse(source("/content/portfolio/py-polishkcalc.yml")));
+export const socialLinks = z.array(z.object({ title: z.string(), url: z.url() })).parse(parse(source("/content/links.yml")));
+
+export function latestPosts(language: Language, sources: Record<string, string> = files): Post[] {
+  return Object.entries(sources).filter(([path]) => /^\/content\/posts\/[^/]+\/meta\.yml$/.test(path)).flatMap(([path, raw]) => {
+    const metadata = metadataSchema.parse(parse(raw));
+    if (metadata.test) return [];
+    const markdown = sources[path.replace(/meta\.yml$/, `${language}.md`)];
+    if (markdown === undefined) return [];
+    const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(markdown);
+    const frontmatter = match?.[1], body = match?.[2];
+    if (frontmatter === undefined || body === undefined) throw new Error(`Missing frontmatter: ${path}`);
+    return [{ ...metadata, ...translationSchema.parse(parse(frontmatter)), language, html: marked.parse(body, { async: false }) }];
+  }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+}
 
 export function pageHead(title: string, description: string, path: string) {
   return {
