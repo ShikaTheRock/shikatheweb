@@ -1,0 +1,55 @@
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: home_es
+    label: Home (Español)
+    type: file
+    path: content/home/es.yml
+    format: yaml
+    fields:
+      - name: intro
+        label: Presentación (dos o tres frases, en tu voz)
+        type: text
+      - name: title
+        label: Título de la pestaña
+        type: string
+      - name: description
+        label: Descripción para buscadores y vistas previas
+        type: text
+
+  - name: home_en
+    label: Home (English)
+    type: file
+    path: content/home/en.yml
+    format: yaml
+    fields:
+      - name: intro
+        label: Introduction (two or three sentences, in your voice)
+        type: text
+      - name: title
+        label: Tab title
+        type: string
+      - name: description
+        label: Description for search engines and link previews
+        type: text
+
+  - name: orbit
+    label: Current Orbit
+    type: file
+    path: content/orbit.yml
+    format: yaml
+    fields:
+      - name: playing
+        label: Jugando / Playing
+        type: string
+      - name: listening
+        label: Escuchando / Listening
+        type: string
+      - name: building
+        label: Montando / Building
+        type: string
+      - name: reading
+        label: Leyendo / Reading
+        type: string
