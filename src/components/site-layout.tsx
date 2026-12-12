@@ -27,17 +27,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   }, [open, current]);
   return <div className={`site-shell${open ? " menu-open" : ""}`}>
     <header className="top-bar">
-      <Button ref={button} variant="menu" className="mbtn" aria-expanded={open} aria-controls="site-menu" onKeyDown={event => {
+      <Button ref={button} variant="menu" className="mbtn" aria-label={open ? text.close : text.menu} aria-expanded={open} aria-controls="site-menu" onKeyDown={event => {
         if (!open) return;
         if (event.key === "Escape") { event.preventDefault(); close(); }
         if (event.key === "Tab") { event.preventDefault(); links.current[event.shiftKey ? sections.length - 1 : 0]?.focus(); }
         if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); links.current[current]?.focus(); }
       }} onClick={() => { if (open) close(); else { setActive(current); setOpen(true); } }}>
-        <Emblem phase={phases[current] ?? "full"} />{text.menu}
+        <Emblem phase={phases[current] ?? "full"} />{open ? text.close : text.menu}
       </Button>
-      <nav className="language-switch" aria-label={language === "es" ? "Idioma" : "Language"} inert={open}>
-        <Link to={language === "es" ? article ? "/es/grimoire/test-post" : paths.es[sections[current] ?? "home"] : otherPath} lang="es" aria-current={language === "es" ? "page" : undefined}>ES</Link><span aria-hidden="true">/</span>
-        <Link to={language === "en" ? article ? "/en/grimoire/test-post" : paths.en[sections[current] ?? "home"] : otherPath} lang="en" aria-current={language === "en" ? "page" : undefined}>EN</Link>
+      <nav className="language-switch" aria-label={text.language} inert={open}>
+        <Link to={language === "es" ? article ? "/es/grimoire/test-post" : paths.es[sections[current] ?? "home"] : otherPath} lang="es" aria-current={language === "es" ? "page" : undefined}>{text.languageCodes.es}</Link><span aria-hidden="true">/</span>
+        <Link to={language === "en" ? article ? "/en/grimoire/test-post" : paths.en[sections[current] ?? "home"] : otherPath} lang="en" aria-current={language === "en" ? "page" : undefined}>{text.languageCodes.en}</Link>
       </nav>
     </header>
     <div className="menu-overlay" inert={!open} aria-hidden={!open}>

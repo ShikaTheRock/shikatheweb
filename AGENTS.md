@@ -35,3 +35,4 @@ use the editor.
 - Keep locale articles and Grimoire index placeholders un-nested with trailing-underscore route segments; content pages without an Outlet must never hide article children.
 - Use reusable SVG emblems, retro windows, and a shared bilingual layout; keep animations in CSS/requestAnimationFrame and fonts self-hosted to preserve the reference without external runtime services.
 - Use a root meta refresh plus client navigation for the default-language redirect so it works from static HTML with JavaScript disabled.
+- Keep Home and placeholder UI text, window titles and menu-state labels in the bilingual i18n dictionary; personal content and proper names remain in content files to preserve file-based authoring.

@@ -9,7 +9,10 @@ export const paths = {
 } as const;
 export const dictionary = {
   es: {
-    menu: "Menú", here: "estás aquí", pause: "Pausar órbita", resume: "Reanudar órbita",
+    menu: "Menú", close: "Cerrar", here: "estás aquí", pause: "Pausar órbita", resume: "Reanudar órbita",
+    language: "Idioma", languageCodes: { es: "ES", en: "EN" },
+    tagline: "“Soy un mago, y el internet es mi arcana.”",
+    windowTitles: { orbit: "current_orbit.sys", grimoire: "grimorio_reciente.txt", board: "tablon.chat", project: "proyecto_destacado.exe", links: "enlaces.lnk" },
     orbit: "Órbita", orbitCaption: "Personal · Grimorio · Tablón · CV · Portfolio",
     presentation: "Presentación", navigation: "Navegación orbital", construction: "Esta sección está en construcción.",
     boardSoon: "El Tablón abre pronto.", repo: "Ver en GitHub", grimoireLink: "Entrar al Grimorio",
@@ -18,7 +21,10 @@ export const dictionary = {
     descriptions: { home: "Todo el sitio de un vistazo", personal: "La persona detrás de Shika", grimoire: "Blog, notas y experimentos", "notice-board": "Charla con quien pase por aquí", cv: "Perfil profesional", portfolio: "El archivo de hechizos" },
   },
   en: {
-    menu: "Menu", here: "you are here", pause: "Pause orbit", resume: "Resume orbit",
+    menu: "Menu", close: "Close", here: "you are here", pause: "Pause orbit", resume: "Resume orbit",
+    language: "Language", languageCodes: { es: "ES", en: "EN" },
+    tagline: "“I'm a mage, and the internet is my arcana.”",
+    windowTitles: { orbit: "current_orbit.sys", grimoire: "latest_grimoire.txt", board: "noticeboard.chat", project: "featured_project.exe", links: "links.lnk" },
     orbit: "Orbit", orbitCaption: "Personal · Grimoire · Notice Board · CV · Portfolio",
     presentation: "Introduction", navigation: "Orbital navigation", construction: "This section is under construction.",
     boardSoon: "The Notice Board opens soon.", repo: "View on GitHub", grimoireLink: "Enter The Grimoire",
