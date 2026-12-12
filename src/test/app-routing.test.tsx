@@ -20,9 +20,13 @@ describe("App routing", () => {
     ["/en", "/en"],
     ["/es/grimoire/test-post", "/es_/grimoire/test-post"],
     ["/en/grimoire/test-post", "/en_/grimoire/test-post"],
-    ...["es", "en"].flatMap(language => ["personal", "grimoire", "notice-board", "cv", "portfolio"].map(section => [`/${language}/${section}`, `/${language}_/${section}`])),
+    ...["es", "en"].flatMap(language => ["personal", "grimoire", "notice-board", "cv", "portfolio"].map(section => [`/${language}/${section}`, `/${language}_/${section}${section === "grimoire" ? "_" : ""}`])),
   ])("matches %s to its own page", (path, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
+  it.each(["es", "en"])("keeps %s articles outside the Grimoire placeholder", language => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(`/${language}/grimoire/test-post`).map(match => match.routeId)).toEqual([rootRouteId, `/${language}_/grimoire/test-post`]);
   });
 });

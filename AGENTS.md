@@ -32,6 +32,6 @@ use the editor.
 ## Static skeleton
 - Embed content files through Vite raw imports and parse Markdown/YAML in the shared content module; this avoids runtime filesystem reads and keeps article text out of components.
 - Explicitly prerender all public paths with automatic discovery disabled; article loaders supply both rendered content and leaf metadata at build time.
-- Use un-nested locale article route files so the home pages never hide article content.
+- Keep locale articles and Grimoire index placeholders un-nested with trailing-underscore route segments; content pages without an Outlet must never hide article children.
 - Use reusable SVG emblems, retro windows, and a shared bilingual layout; keep animations in CSS/requestAnimationFrame and fonts self-hosted to preserve the reference without external runtime services.
 - Use a root meta refresh plus client navigation for the default-language redirect so it works from static HTML with JavaScript disabled.

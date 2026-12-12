@@ -13,12 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as EnCvRouteImport } from './routes/en_.cv'
-import { Route as EnGrimoireRouteImport } from './routes/en_.grimoire'
+import { Route as EnGrimoireRouteImport } from './routes/en_.grimoire_'
 import { Route as EnNoticeBoardRouteImport } from './routes/en_.notice-board'
 import { Route as EnPersonalRouteImport } from './routes/en_.personal'
 import { Route as EnPortfolioRouteImport } from './routes/en_.portfolio'
 import { Route as EsCvRouteImport } from './routes/es_.cv'
-import { Route as EsGrimoireRouteImport } from './routes/es_.grimoire'
+import { Route as EsGrimoireRouteImport } from './routes/es_.grimoire_'
 import { Route as EsNoticeBoardRouteImport } from './routes/es_.notice-board'
 import { Route as EsPersonalRouteImport } from './routes/es_.personal'
 import { Route as EsPortfolioRouteImport } from './routes/es_.portfolio'
@@ -46,7 +46,7 @@ const EnCvRoute = EnCvRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnGrimoireRoute = EnGrimoireRouteImport.update({
-  id: '/en_/grimoire',
+  id: '/en_/grimoire_',
   path: '/en/grimoire',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -71,7 +71,7 @@ const EsCvRoute = EsCvRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsGrimoireRoute = EsGrimoireRouteImport.update({
-  id: '/es_/grimoire',
+  id: '/es_/grimoire_',
   path: '/es/grimoire',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -91,14 +91,14 @@ const EsPortfolioRoute = EsPortfolioRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnGrimoireTestPostRoute = EnGrimoireTestPostRouteImport.update({
-  id: '/test-post',
-  path: '/test-post',
-  getParentRoute: () => EnGrimoireRoute,
+  id: '/en_/grimoire/test-post',
+  path: '/en/grimoire/test-post',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EsGrimoireTestPostRoute = EsGrimoireTestPostRouteImport.update({
-  id: '/test-post',
-  path: '/test-post',
-  getParentRoute: () => EsGrimoireRoute,
+  id: '/es_/grimoire/test-post',
+  path: '/es/grimoire/test-post',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -106,12 +106,12 @@ export interface FileRoutesByFullPath {
   '/en': typeof EnRoute
   '/es': typeof EsRoute
   '/en/cv': typeof EnCvRoute
-  '/en/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en/grimoire': typeof EnGrimoireRoute
   '/en/notice-board': typeof EnNoticeBoardRoute
   '/en/personal': typeof EnPersonalRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/es/cv': typeof EsCvRoute
-  '/es/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es/grimoire': typeof EsGrimoireRoute
   '/es/notice-board': typeof EsNoticeBoardRoute
   '/es/personal': typeof EsPersonalRoute
   '/es/portfolio': typeof EsPortfolioRoute
@@ -123,12 +123,12 @@ export interface FileRoutesByTo {
   '/en': typeof EnRoute
   '/es': typeof EsRoute
   '/en/cv': typeof EnCvRoute
-  '/en/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en/grimoire': typeof EnGrimoireRoute
   '/en/notice-board': typeof EnNoticeBoardRoute
   '/en/personal': typeof EnPersonalRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/es/cv': typeof EsCvRoute
-  '/es/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es/grimoire': typeof EsGrimoireRoute
   '/es/notice-board': typeof EsNoticeBoardRoute
   '/es/personal': typeof EsPersonalRoute
   '/es/portfolio': typeof EsPortfolioRoute
@@ -141,12 +141,12 @@ export interface FileRoutesById {
   '/en': typeof EnRoute
   '/es': typeof EsRoute
   '/en_/cv': typeof EnCvRoute
-  '/en_/grimoire': typeof EnGrimoireRouteWithChildren
+  '/en_/grimoire_': typeof EnGrimoireRoute
   '/en_/notice-board': typeof EnNoticeBoardRoute
   '/en_/personal': typeof EnPersonalRoute
   '/en_/portfolio': typeof EnPortfolioRoute
   '/es_/cv': typeof EsCvRoute
-  '/es_/grimoire': typeof EsGrimoireRouteWithChildren
+  '/es_/grimoire_': typeof EsGrimoireRoute
   '/es_/notice-board': typeof EsNoticeBoardRoute
   '/es_/personal': typeof EsPersonalRoute
   '/es_/portfolio': typeof EsPortfolioRoute
@@ -194,12 +194,12 @@ export interface FileRouteTypes {
     | '/en'
     | '/es'
     | '/en_/cv'
-    | '/en_/grimoire'
+    | '/en_/grimoire_'
     | '/en_/notice-board'
     | '/en_/personal'
     | '/en_/portfolio'
     | '/es_/cv'
-    | '/es_/grimoire'
+    | '/es_/grimoire_'
     | '/es_/notice-board'
     | '/es_/personal'
     | '/es_/portfolio'
@@ -212,15 +212,17 @@ export interface RootRouteChildren {
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
   EnCvRoute: typeof EnCvRoute
-  EnGrimoireRoute: typeof EnGrimoireRouteWithChildren
+  EnGrimoireRoute: typeof EnGrimoireRoute
   EnNoticeBoardRoute: typeof EnNoticeBoardRoute
   EnPersonalRoute: typeof EnPersonalRoute
   EnPortfolioRoute: typeof EnPortfolioRoute
   EsCvRoute: typeof EsCvRoute
-  EsGrimoireRoute: typeof EsGrimoireRouteWithChildren
+  EsGrimoireRoute: typeof EsGrimoireRoute
   EsNoticeBoardRoute: typeof EsNoticeBoardRoute
   EsPersonalRoute: typeof EsPersonalRoute
   EsPortfolioRoute: typeof EsPortfolioRoute
+  EnGrimoireTestPostRoute: typeof EnGrimoireTestPostRoute
+  EsGrimoireTestPostRoute: typeof EsGrimoireTestPostRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -253,8 +255,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnCvRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en_/grimoire': {
-      id: '/en_/grimoire'
+    '/en_/grimoire_': {
+      id: '/en_/grimoire_'
       path: '/en/grimoire'
       fullPath: '/en/grimoire'
       preLoaderRoute: typeof EnGrimoireRouteImport
@@ -288,8 +290,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsCvRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/es_/grimoire': {
-      id: '/es_/grimoire'
+    '/es_/grimoire_': {
+      id: '/es_/grimoire_'
       path: '/es/grimoire'
       fullPath: '/es/grimoire'
       preLoaderRoute: typeof EsGrimoireRouteImport
@@ -318,59 +320,37 @@ declare module '@tanstack/react-router' {
     }
     '/en_/grimoire/test-post': {
       id: '/en_/grimoire/test-post'
-      path: '/test-post'
+      path: '/en/grimoire/test-post'
       fullPath: '/en/grimoire/test-post'
       preLoaderRoute: typeof EnGrimoireTestPostRouteImport
-      parentRoute: typeof EnGrimoireRoute
+      parentRoute: typeof rootRouteImport
     }
     '/es_/grimoire/test-post': {
       id: '/es_/grimoire/test-post'
-      path: '/test-post'
+      path: '/es/grimoire/test-post'
       fullPath: '/es/grimoire/test-post'
       preLoaderRoute: typeof EsGrimoireTestPostRouteImport
-      parentRoute: typeof EsGrimoireRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface EnGrimoireRouteChildren {
-  EnGrimoireTestPostRoute: typeof EnGrimoireTestPostRoute
-}
-
-const EnGrimoireRouteChildren: EnGrimoireRouteChildren = {
-  EnGrimoireTestPostRoute: EnGrimoireTestPostRoute,
-}
-
-const EnGrimoireRouteWithChildren = EnGrimoireRoute._addFileChildren(
-  EnGrimoireRouteChildren,
-)
-
-interface EsGrimoireRouteChildren {
-  EsGrimoireTestPostRoute: typeof EsGrimoireTestPostRoute
-}
-
-const EsGrimoireRouteChildren: EsGrimoireRouteChildren = {
-  EsGrimoireTestPostRoute: EsGrimoireTestPostRoute,
-}
-
-const EsGrimoireRouteWithChildren = EsGrimoireRoute._addFileChildren(
-  EsGrimoireRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
   EnCvRoute: EnCvRoute,
-  EnGrimoireRoute: EnGrimoireRouteWithChildren,
+  EnGrimoireRoute: EnGrimoireRoute,
   EnNoticeBoardRoute: EnNoticeBoardRoute,
   EnPersonalRoute: EnPersonalRoute,
   EnPortfolioRoute: EnPortfolioRoute,
   EsCvRoute: EsCvRoute,
-  EsGrimoireRoute: EsGrimoireRouteWithChildren,
+  EsGrimoireRoute: EsGrimoireRoute,
   EsNoticeBoardRoute: EsNoticeBoardRoute,
   EsPersonalRoute: EsPersonalRoute,
   EsPortfolioRoute: EsPortfolioRoute,
+  EnGrimoireTestPostRoute: EnGrimoireTestPostRoute,
+  EsGrimoireTestPostRoute: EsGrimoireTestPostRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
