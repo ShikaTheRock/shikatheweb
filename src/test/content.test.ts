@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPost, home, latestPosts, orbit, project } from "@/lib/content";
+import { getPost, latestPosts, parseOrbit, project } from "@/lib/content";
 
 describe("File-based article rules", () => {
   it("uses the requested shared test article metadata", () => {
@@ -23,12 +23,11 @@ describe("File-based article rules", () => {
 });
 
 describe("Home content rules", () => {
-  it("keeps both introductions empty", () => {
-    expect(home.es.intro).toBe("");
-    expect(home.en.intro).toBe("");
+  it("keeps omitted orbit fields empty without discarding supplied content", () => {
+    expect(parseOrbit("playing: Cosas")).toEqual({ playing: "Cosas", listening: "", building: "", reading: "" });
   });
-  it("keeps every current orbit field empty", () => {
-    expect(orbit).toEqual({ playing: "", listening: "", building: "", reading: "" });
+  it("keeps an empty orbit file empty", () => {
+    expect(parseOrbit("")).toEqual({ playing: "", listening: "", building: "", reading: "" });
   });
   it("excludes the test article from recent posts", () => {
     expect(getPost("es").test).toBe(true);

@@ -36,3 +36,4 @@ use the editor.
 - Use reusable SVG emblems, retro windows, and a shared bilingual layout; keep animations in CSS/requestAnimationFrame and fonts self-hosted to preserve the reference without external runtime services.
 - Use a root meta refresh plus client navigation for the default-language redirect so it works from static HTML with JavaScript disabled.
 - Keep Home and placeholder UI text, window titles and menu-state labels in the bilingual i18n dictionary; personal content and proper names remain in content files to preserve file-based authoring.
+- Default omitted orbit fields and empty orbit YAML to empty strings so partial personal updates cannot prevent pages from loading.

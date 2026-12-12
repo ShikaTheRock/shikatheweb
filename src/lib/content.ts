@@ -54,7 +54,11 @@ export const home = {
   es: homeSchema.parse(parse(source("/content/home/es.yml"))),
   en: homeSchema.parse(parse(source("/content/home/en.yml"))),
 };
-export const orbit = z.object({ playing: z.string(), listening: z.string(), building: z.string(), reading: z.string() }).parse(parse(source("/content/orbit.yml")));
+const orbitSchema = z.object({ playing: z.string().default(""), listening: z.string().default(""), building: z.string().default(""), reading: z.string().default("") });
+export function parseOrbit(raw: string) {
+  return orbitSchema.parse(parse(raw) ?? {});
+}
+export const orbit = parseOrbit(source("/content/orbit.yml"));
 export const project = z.object({ title: z.string(), es: z.object({ description: z.string() }), en: z.object({ description: z.string() }), repo: z.url() }).parse(parse(source("/content/portfolio/py-polishkcalc.yml")));
 export const socialLinks = z.array(z.object({ title: z.string(), url: z.url() })).parse(parse(source("/content/links.yml")));
 
