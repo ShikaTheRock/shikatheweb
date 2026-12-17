@@ -62,6 +62,23 @@ export const orbit = parseOrbit(source("/content/orbit.yml"));
 export const project = z.object({ title: z.string(), es: z.object({ description: z.string() }), en: z.object({ description: z.string() }), repo: z.url() }).parse(parse(source("/content/portfolio/py-polishkcalc.yml")));
 export const socialLinks = z.array(z.object({ title: z.string(), url: z.url() })).parse(parse(source("/content/links.yml")));
 
+const personalSchema = z.object({
+  ficha: z.object({ name: z.string(), type: z.string(), aspect: z.string() }),
+  about: z.string().default(""),
+  shelf: z.array(z.string()).default([]),
+  tv: z.array(z.string()).default([]),
+  cards: z.array(z.string()).default([]),
+  music: z.array(z.string()).default([]),
+  characters: z.array(z.string()).default([]),
+});
+export function parsePersonal(raw: string) {
+  return personalSchema.parse(parse(raw));
+}
+export const personal = {
+  es: parsePersonal(source("/content/personal/es.yml")),
+  en: parsePersonal(source("/content/personal/en.yml")),
+};
+
 export function latestPosts(language: Language, sources: Record<string, string> = files): Post[] {
   return Object.entries(sources).filter(([path]) => /^\/content\/posts\/[^/]+\/meta\.yml$/.test(path)).flatMap(([path, raw]) => {
     const metadata = metadataSchema.parse(parse(raw));

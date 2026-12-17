@@ -53,3 +53,89 @@ content:
       - name: reading
         label: Leyendo / Reading
         type: string
+
+  - name: personal_es
+    label: Personal (Español)
+    type: file
+    path: content/personal/es.yml
+    format: yaml
+    fields:
+      - name: about
+        label: Sobre mí (ficha del ordenador)
+        type: text
+      - name: shelf
+        label: Estantería: líneas de tus notas de campaña
+        type: string
+        list: true
+      - name: tv
+        label: Televisor: juegos, uno por línea ("Título | Plataforma")
+        type: string
+        list: true
+      - name: cards
+        label: Escritorio: líneas de tus mazos
+        type: string
+        list: true
+      - name: music
+        label: Discos: un disco o artista por línea
+        type: string
+        list: true
+      - name: characters
+        label: Personajes: uno por línea
+        type: string
+        list: true
+      - name: ficha
+        label: Ficha / Profile
+        type: object
+        fields:
+          - name: name
+            label: Nombre / Name
+            type: string
+          - name: type
+            label: Tipo / Type
+            type: string
+          - name: aspect
+            label: Aspecto / Appearance
+            type: string
+
+  - name: personal_en
+    label: Personal (English)
+    type: file
+    path: content/personal/en.yml
+    format: yaml
+    fields:
+      - name: about
+        label: About me (computer profile)
+        type: text
+      - name: shelf
+        label: Shelf: lines of your campaign notes
+        type: string
+        list: true
+      - name: tv
+        label: Television: games, one per line ("Title | Platform")
+        type: string
+        list: true
+      - name: cards
+        label: Desk: lines of your decks
+        type: string
+        list: true
+      - name: music
+        label: Records: one record or artist per line
+        type: string
+        list: true
+      - name: characters
+        label: Characters: one per line
+        type: string
+        list: true
+      - name: ficha
+        label: Ficha / Profile
+        type: object
+        fields:
+          - name: name
+            label: Nombre / Name
+            type: string
+          - name: type
+            label: Tipo / Type
+            type: string
+          - name: aspect
+            label: Aspecto / Appearance
+            type: string

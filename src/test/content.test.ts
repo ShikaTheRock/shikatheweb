@@ -51,3 +51,14 @@ describe("Home content rules", () => {
     expect(project.en.description).toBe("A Python calculator built with Tkinter, born from an earlier Bash script.");
   });
 });
+describe("Personal room content rules", () => {
+  it("keeps every object list empty until real content is supplied", async () => {
+    const { personal, parsePersonal } = await import("@/lib/content");
+    for (const language of ["es", "en"] as const) {
+      expect(personal[language].shelf).toEqual([]);
+      expect(personal[language].about).toBe("");
+      expect(personal[language].ficha.type).toBe("Legendary Artifact Creature — Mage Shapeshifter");
+    }
+    expect(parsePersonal("ficha: { name: a, type: b, aspect: c }\ntv: [\"Juego | PC\"]").tv).toEqual(["Juego | PC"]);
+  });
+});
