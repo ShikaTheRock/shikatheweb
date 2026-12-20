@@ -88,7 +88,7 @@ function ObjectTerminal({ spot, language, onClose }: { spot: Exclude<Key, "pc">;
       ...c.shelf.map((text, index) => <><span className="d">{String(index + 1).padStart(2)}</span>{"  "}{text}</>),
       ...Array.from({ length: filler }, () => <span className="a">~</span>),
       <span className="rv">{` ${r.vim.file} [+]`.padEnd(44)}{`${c.shelf.length},1    ${r.vim.status} `}</span>,
-      <span className="o">-- INSERT --</span>,
+      <span className="o">{r.vim.mode}</span>,
     )}</TerminalWindow>;
   }
 
@@ -122,7 +122,7 @@ function ObjectTerminal({ spot, language, onClose }: { spot: Exclude<Key, "pc">;
       ...c.music.map(row => ` | ${cut(row)} | ${" ".repeat(21)} |`),
       ` +${"-".repeat(27)}+${"-".repeat(23)}+`,
       <><span className="a">{`[] ${r.cmus.stopped}`}</span>{"   - - -                      "}<span className="d">00:00 / 00:00</span></>,
-      <span className="d">vol <span className="o">###</span>---  repeat: off   shuffle: off</span>,
+      <span className="d">{r.cmus.volume} <span className="o">###</span>---  {r.cmus.repeat}: {r.cmus.off}   {r.cmus.shuffle}: {r.cmus.off}</span>,
     )}</TerminalWindow>;
   }
 
@@ -231,6 +231,16 @@ export function RoomPage({ language }: { language: Language }) {
       if ((event.key === "Escape" || event.key.toLowerCase() === "q") && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
         close();
+        return;
+      }
+      if (open === "links" && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+        const links = Array.from(panel?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []);
+        const current = links.findIndex(link => link === document.activeElement);
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        if (links.length > 0) {
+          event.preventDefault();
+          links[(current + direction + links.length) % links.length]?.focus();
+        }
         return;
       }
       if (event.key !== "Tab") return;

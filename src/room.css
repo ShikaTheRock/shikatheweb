@@ -40,7 +40,7 @@
 .rm-heading { left: 1.4rem; top: 1.1rem; isolation: isolate; transition: opacity .3s; }
 .rm-heading::before { content: ""; position: absolute; z-index: -1; left: -1.4rem; top: -1.1rem; width: 145%; height: 165%; background: radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--deep) 90%, transparent), transparent 70%); }
 .rm-heading h1 { margin: 0; font: 400 clamp(1.4rem, 3.4vw, 2.6rem)/1 var(--disp); background: linear-gradient(100deg, var(--text), var(--lav) 50%, var(--ice)); background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px var(--deep)); }
-.rm-heading span { display: inline-block; margin-top: .4rem; padding: .18rem .65rem; border: 1px solid color-mix(in srgb, var(--orchid) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--deep) 82%, transparent); color: var(--lav); font: 400 .68rem var(--mono); letter-spacing: .08em; }
+.rm-heading span { display: inline-block; margin-top: .4rem; padding: .18rem .65rem; border: 1px solid color-mix(in srgb, var(--orchid) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--deep) 82%, transparent); color: var(--lav); font: 400 .6rem var(--disp); letter-spacing: .08em; }
 .rm-prompt { left: 50%; bottom: 1rem; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); padding: .45rem 1rem; border: 1px solid var(--violet); border-radius: 999px; background: color-mix(in srgb, var(--deep) 88%, transparent); color: var(--text); font: 400 clamp(.62rem, 1.2vw, .78rem) var(--disp); text-align: center; transition: opacity .35s; }
 .rm-prompt i { color: var(--ice); font-style: normal; }
 .rm-shell.is-zoomed .rm-heading, .rm-shell.is-zoomed .rm-prompt, .rm-shell.is-used .rm-prompt { opacity: 0; }
@@ -54,7 +54,7 @@
 .rm-titlebar span { min-width: 0; overflow-wrap: anywhere; }
 .rm-titlebar b { flex: none; color: var(--ice); font-weight: 400; }
 .rm-screen { min-height: 0; margin: 0; padding: .7rem .85rem .55rem; overflow: auto; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.rm-screen .d { color: color-mix(in srgb, var(--orchid) 64%, var(--deep)); }
+.rm-screen .d { color: var(--orchid); }
 .rm-screen .a { color: var(--ice); }
 .rm-screen .o { color: var(--orchid); }
 .rm-screen .rv { background: var(--lav); color: var(--deep); }
