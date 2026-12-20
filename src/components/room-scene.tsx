@@ -268,6 +268,7 @@ export function RoomPage({ language }: { language: Language }) {
 
   return (
     <main lang={language} className="site-main personal-page">
+      <div className="rm-monitor">
       <div className={`rm-shell${intro ? " is-intro" : ""}${open ? " is-zoomed" : ""}${used ? " is-used" : ""}`}>
         <div className="rm-scroller" ref={scroller} inert={open !== null}>
           <div ref={stage} className="rm-stage">
@@ -336,6 +337,13 @@ export function RoomPage({ language }: { language: Language }) {
             <button type="button" className="rm-back" data-room-close onClick={close}>{r.quit}</button>
           </div>
         )}
+      </div>
+      <div className="rm-monitor-chin" aria-hidden="true">
+        <span className="rm-monitor-brand">{site.name}</span>
+        <span className="rm-monitor-vents" />
+        <span className="rm-monitor-light" />
+        <span className="rm-monitor-power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 3v9M7 5.5a8 8 0 1 0 10 0" /></svg></span>
+      </div>
       </div>
     </main>
   );

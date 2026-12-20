@@ -1,6 +1,20 @@
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
 
-.personal-page { --mono: "JetBrains Mono", ui-monospace, monospace; width: 100%; max-width: 1280px; padding-top: 1rem; }
+.personal-page { --mono: "JetBrains Mono", ui-monospace, monospace; width: 100%; max-width: none; padding: 1rem 1.25rem 1.5rem; }
+.rm-monitor { position: relative; margin: 0 auto; }
+.rm-monitor-chin { display: none; }
+@media (min-width: 821px) {
+  .personal-page { min-height: calc(100svh - 76px); display: grid; align-items: center; padding: 1.1rem 2rem 1.5rem; }
+  .rm-monitor { width: min(100%, calc((100svh - 220px) * 1672 / 941 + 72px)); padding: clamp(20px, 2vw, 36px); padding-bottom: clamp(58px, 4.5vw, 76px); border: 1px solid color-mix(in srgb, var(--lav) 28%, var(--mid)); border-radius: 36px 36px 48px 48px; background: linear-gradient(145deg, color-mix(in srgb, var(--lav) 32%, var(--mid)), var(--panel) 28%, var(--mid) 68%, color-mix(in srgb, var(--deep) 78%, var(--panel))); box-shadow: inset 2px 3px 2px color-mix(in srgb, var(--lav) 28%, transparent), inset -4px -6px 8px var(--deep), 0 24px 60px color-mix(in srgb, var(--deep) 80%, transparent); }
+  .rm-monitor .rm-shell { border: 5px solid var(--deep); border-radius: 28px / 22px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--lav) 16%, var(--deep)), inset 0 0 25px var(--deep); }
+  .rm-monitor .rm-shell::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--deep) 16%, transparent) 3px 4px), radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--deep) 40%, transparent)), linear-gradient(125deg, color-mix(in srgb, var(--lav) 8%, transparent), transparent 35%); box-shadow: inset 0 0 30px color-mix(in srgb, var(--deep) 65%, transparent); }
+  .rm-monitor-chin { position: absolute; left: 40px; right: 36px; bottom: 18px; display: flex; align-items: center; gap: 16px; height: 28px; color: var(--lav); }
+  .rm-monitor-brand { font: 400 .8rem var(--disp); opacity: .75; text-shadow: 0 1px var(--deep); }
+  .rm-monitor-vents { margin-left: auto; width: 96px; height: 15px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 7px); opacity: .65; }
+  .rm-monitor-light { width: 6px; height: 6px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 7px color-mix(in srgb, var(--ice) 50%, transparent); }
+  .rm-monitor-power { width: 30px; height: 26px; padding: 5px; border-radius: 8px; background: var(--mid); box-shadow: inset 0 1px 2px var(--deep), 0 1px color-mix(in srgb, var(--lav) 20%, transparent); }
+  .rm-monitor-power svg { width: 100%; height: 100%; }
+}
 .rm-shell { position: relative; isolation: isolate; width: 100%; overflow: hidden; border: 1px solid color-mix(in srgb, var(--violet) 55%, transparent); border-radius: 14px; background: var(--deep); box-shadow: 0 18px 48px color-mix(in srgb, var(--deep) 78%, transparent); }
 .rm-scroller { width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-color: var(--violet) var(--deep); }
 .rm-stage { position: relative; width: 100%; min-width: 940px; aspect-ratio: 1672 / 941; overflow: hidden; }
@@ -48,7 +62,7 @@
 .rm-dialog { position: absolute; z-index: 5; left: 1rem; bottom: 1rem; display: flex; width: min(530px, calc(100% - 2rem)); max-height: calc(100% - 2rem); animation: rm-panel-in .45s cubic-bezier(.2, .9, .25, 1) .35s both; }
 .rm-dialog[data-side="right"] { left: auto; right: 1rem; }
 @keyframes rm-panel-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.rm-terminal { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 0; overflow: hidden; border: 2px solid var(--violet); border-radius: 11px; background: color-mix(in srgb, var(--deep) 94%, var(--panel)); box-shadow: 0 12px 34px color-mix(in srgb, var(--deep) 82%, transparent), 0 0 0 4px color-mix(in srgb, var(--mid) 88%, transparent); color: var(--lav); font: 400 clamp(.66rem, .95vw, .8rem)/1.5 var(--mono); }
+.rm-terminal { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 0; overflow: hidden; border: 2px solid var(--violet); border-radius: 11px; background: color-mix(in srgb, var(--deep) 94%, var(--panel)); box-shadow: 0 12px 34px color-mix(in srgb, var(--deep) 82%, transparent), 0 0 0 4px color-mix(in srgb, var(--mid) 88%, transparent); color: var(--lav); font: 400 clamp(.875rem, .95vw, 1rem)/1.6 var(--mono); }
 .rm-terminal::after, .rm-profile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--deep) 28%, transparent) 2px 3px); }
 .rm-titlebar { display: flex; flex: none; justify-content: space-between; gap: 1rem; padding: .4rem .8rem; background: linear-gradient(90deg, var(--panel), var(--violet)); color: var(--text); font-size: .9em; }
 .rm-titlebar span { min-width: 0; overflow-wrap: anywhere; }
@@ -61,10 +75,10 @@
 .rm-screen .rv2 { background: var(--ice); color: var(--deep); }
 .rm-screen a { color: var(--text); text-decoration: none; }
 .rm-screen a:hover, .rm-screen a:focus-visible { background: var(--lav); color: var(--deep); }
-.rm-back { position: relative; z-index: 2; display: block; flex: none; align-self: flex-end; margin: 0 .8rem .7rem; padding: .22rem .8rem; border: 1px solid var(--ice); background: transparent; color: var(--ice); font: inherit; }
+.rm-back { position: relative; z-index: 2; display: block; flex: none; align-self: flex-end; margin: 0 .8rem .7rem; min-height: 44px; padding: .4rem 1rem; border: 1px solid var(--ice); background: transparent; color: var(--ice); font: inherit; }
 .rm-back:hover, .rm-back:focus-visible { background: var(--ice); color: var(--deep); }
 
-.rm-profile { position: absolute; z-index: 6; inset: 7% 8%; overflow: auto; padding: 1rem 1.25rem; border: 2px solid var(--violet); border-radius: 13px; background: color-mix(in srgb, var(--deep) 94%, var(--panel)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--mid) 90%, transparent), 0 18px 48px color-mix(in srgb, var(--deep) 82%, transparent); color: var(--lav); font: 400 clamp(.64rem, 1.15vw, .82rem)/1.6 var(--mono); animation: rm-profile-in .45s cubic-bezier(.2, .9, .25, 1) .4s both; }
+.rm-profile { position: absolute; z-index: 6; inset: 7% 8%; overflow: auto; padding: 1.5rem; border: 2px solid var(--violet); border-radius: 13px; background: color-mix(in srgb, var(--deep) 94%, var(--panel)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--mid) 90%, transparent), 0 18px 48px color-mix(in srgb, var(--deep) 82%, transparent); color: var(--lav); font: 400 clamp(.875rem, 1.15vw, 1.1rem)/1.7 var(--mono); animation: rm-profile-in .45s cubic-bezier(.2, .9, .25, 1) .4s both; }
 @keyframes rm-profile-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
 .rm-command { position: relative; z-index: 1; }
 .rm-prompt-symbol { color: var(--ice); }
