@@ -214,8 +214,16 @@ export function RoomPage({ language }: { language: Language }) {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    const onResize = () => positionCamera(open);
+    const onResize = () => {
+      if (open) {
+        positionCamera(open);
+      } else {
+        const view = scroller.current;
+        const el = stage.current;
+        const pc = SPOTS.find(item => item.key === "pc");
+        if (view && el && pc) view.scrollLeft = Math.max(0, (pc.left + pc.w / 2) / 100 * el.clientWidth - view.clientWidth / 2);
+      }
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [open, positionCamera]);
@@ -305,7 +313,7 @@ export function RoomPage({ language }: { language: Language }) {
           <h1>{text.labels.personal}</h1>
           <span>{r.subtitle}</span>
         </div>
-        <div className="rm-overlay rm-prompt"><i aria-hidden="true">✦</i> {r.prompt}</div>
+        <div className="rm-overlay rm-prompt"><i aria-hidden="true">✦</i> <span className="rm-desktop-hint">{r.prompt}</span><span className="rm-mobile-hint">{r.swipe}</span></div>
 
         {open && open !== "pc" && spot && (
           <div

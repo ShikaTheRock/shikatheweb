@@ -6,7 +6,7 @@ const phaseNamesEn = ["New moon", "Waxing crescent", "First quarter", "Waxing gi
 export const roomText = {
   es: {
     alt: "Dormitorio de los 2000 con un ordenador, una estantería de figuras, un corcho, un póster de anime, un televisor y una consola",
-    subtitle: "LA HABITACIÓN DE SHIKA", prompt: "Los objetos marcados se pueden abrir", quit: "[q] salir", dialog: "Contenido del objeto",
+    subtitle: "LA HABITACIÓN DE SHIKA", prompt: "Los objetos marcados se pueden abrir", swipe: "Desliza para explorar · toca los objetos marcados", quit: "[q] salir", dialog: "Contenido del objeto",
     spots: { pc: "Ordenador · ficha", links: "Corcho · otros rincones", shelf: "Estantería · miniaturas y figuras", tv: "Televisor y consola · videojuegos", cards: "Escritorio · mazos de Magic", music: "Discos · música", characters: "Pared · personajes", moon: "Lámpara de lava · luna de hoy" },
     ficha: { command: "ficha --ver", name: "NOMBRE", alias: "ALIAS", type: "TIPO", aspect: "ASPECTO", motto: "LEMA", about: "SOBRE MÍ", number: "FICHA 001", photoAlt: "Retrato de un mago", dialog: "Ficha de Shika" },
     lynx: { path: "corcho", title: "Otros rincones (p1 de 1)", heading: "Enlaces:", help: "Flechas: arriba y abajo para moverte, Intro para abrir." },
@@ -19,7 +19,7 @@ export const roomText = {
   },
   en: {
     alt: "A 2000s bedroom with a computer, a shelf of figures, a cork board, an anime poster, a television and a console",
-    subtitle: "SHIKA'S ROOM", prompt: "Marked objects can be opened", quit: "[q] quit", dialog: "Object content",
+    subtitle: "SHIKA'S ROOM", prompt: "Marked objects can be opened", swipe: "Swipe to explore · tap marked objects", quit: "[q] quit", dialog: "Object content",
     spots: { pc: "Computer · profile", links: "Cork board · elsewhere", shelf: "Shelf · miniatures and figures", tv: "Television and console · videogames", cards: "Desk · Magic decks", music: "Records · music", characters: "Wall · characters", moon: "Lava lamp · tonight's moon" },
     ficha: { command: "profile --view", name: "NAME", alias: "ALIAS", type: "TYPE", aspect: "APPEARANCE", motto: "MOTTO", about: "ABOUT ME", number: "FILE 001", photoAlt: "Portrait of a wizard", dialog: "Shika's profile" },
     lynx: { path: "corkboard", title: "Elsewhere (p1 of 1)", heading: "Links:", help: "Arrow keys: Up and Down to move. Enter to follow a link." },
